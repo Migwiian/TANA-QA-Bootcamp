@@ -15,13 +15,7 @@ Automated UI and API test suite for the Practice Software Testing Toolshop appli
 npm install && npx playwright install chromium
 ```
 
-2. Copy the example environment file to create your local configuration:
-
-```bash
-cp .env.example .env
-```
-
-3. Run the full test suite:
+2. Run the full test suite:
 
 ```bash
 npm test
