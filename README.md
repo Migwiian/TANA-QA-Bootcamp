@@ -20,12 +20,7 @@ Tana_QA_Bootcamp/
 └── tsconfig.json           # TypeScript compiler configuration
 ```
 
----
-
-## Prerequisites
-
-- **Node.js** (v18 or higher recommended)
-- **npm**
+2. Run the full test suite:
 
 ---
 
