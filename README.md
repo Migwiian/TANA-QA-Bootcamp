@@ -1,65 +1,66 @@
-# Toolshop Playwright Test Suite
+# Tana QA Bootcamp — Test Automation & QA Engineering
 
-Automated UI and API test suite for the Practice Software Testing Toolshop application, built with Playwright and TypeScript.
+Repository documenting manual testing, exploratory notes, TypeScript fundamentals, and Playwright end-to-end UI and API test automation completed during the Tana QA Engineering Bootcamp.
 
-## Prerequisites
+---
 
-* Node.js (v18 or higher)
-* npm (included with Node.js)
+## Repository Structure
 
-## Setup and Run
-
-1. Install project dependencies and the Chromium browser:
-
-```bash
-npm install && npx playwright install chromium
+```text
+Tana_QA_Bootcamp/
+├── src/
+│   └── ts-basics/          # TypeScript fundamentals practice drills (types, tuples, functions, objects, unions)
+├── tests/                  # Playwright UI & API test specs (Page Object Model, role-based locators)
+├── pages/                  # Page Object Model (POM) classes
+├── week-1-capstone/        # Demoblaze guest cart (DB-101) & checkout (DB-102) test plan & defect logs
+├── week2_capstone/         # Week 2 Toolshop QA capstone deliverables
+├── Postman-testing/        # API collection exports and negative test cases
+├── playwright.config.ts    # Playwright test runner configuration
+├── package.json            # Node.js dependencies and scripts
+└── tsconfig.json           # TypeScript compiler configuration
 ```
 
 2. Run the full test suite:
 
-```bash
-npm test
-```
+---
 
-## Project Structure
+## Setup & Execution
 
-```text
-├── pages/
-│   └── CartPage.ts               # Page Object Model for product search and cart interactions
-├── tests/
-│   ├── ui/
-│   │   ├── home_title.spec.ts    # Verifies the Toolshop homepage title
-│   │   ├── invalid_login.spec.ts # Verifies error handling on invalid login credentials
-│   │   ├── pliers_search.spec.ts # Verifies search results match the "pliers" query
-│   │   └── cart.spec.ts          # Guest cart flow using CartPage POM
-│   └── api/
-│       └── carts.spec.ts         # API tests for products, cart creation/item addition with cleanup, and 404 handling
-├── .env.example                  # Sample environment variables template
-├── package.json                  # Project dependencies and test scripts
-└── playwright.config.ts          # Playwright test runner configuration
-```
+1. **Clone the repository:**
+   ```bash
+   git clone <your-repository-url>
+   cd Tana_QA_Bootcamp
+   ```
 
-## Available Scripts
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-| Command | Description |
-| :--- | :--- |
-| `npm test` | Runs all UI and API tests in headless mode |
-| `npx playwright test tests/ui` | Runs only the UI test suite |
-| `npx playwright test tests/api` | Runs only the API test suite |
-| `npx playwright test --ui` | Opens Playwright interactive UI mode |
-| `npx playwright show-report` | Opens the last generated HTML test report |
+3. **Install Playwright browsers:**
+   ```bash
+   npx playwright install
+   ```
 
-## Test Coverage
+4. **Run the Playwright test suite:**
+   ```bash
+   npx playwright test
+   ```
 
-### UI Tests (`https://with-bugs.practicesoftwaretesting.com`)
+5. **Run tests in UI mode or view the HTML report:**
+   ```bash
+   npx playwright test --ui
+   npx playwright show-report
+   ```
 
-* **Homepage Title:** Confirms the landing page loads with the expected document title.
-* **Invalid Login:** Confirms submitting unrecognized credentials displays an error alert.
-* **Product Search:** Confirms searching for `pliers` returns only matching product cards.
-* **Guest Cart Flow (POM):** Searches for a product, adds it to the cart, and verifies the product title in the cart view.
+### Environment Configuration
+`playwright.config.ts` hardcodes `baseURL` directly to the Toolshop `with-bugs` target environment and does not load `.env` variables. No `.env` file setup is required.
 
-### API Tests (`https://api.practicesoftwaretesting.com`)
+---
 
-* **Products Listing (`GET /products?page=1`):** Verifies a `200` response and paginated `total` count.
-* **Cart Creation & Item Addition (`POST /carts`, `POST /carts/{id}`):** Creates an isolated cart, adds a product, validates response fields, and deletes the cart afterward regardless of test outcome.
-* **Missing Cart Handling (`GET /carts/{id}`):** Requests a non-existent cart ID and verifies a `404` status code.
+## Test Design & Coverage Highlights
+
+- **Architecture:** Page Object Model (POM) separating page selectors/actions from test assertions.
+- **Locators & Assertions:** Built with resilient role-based locators (`getByRole`, `getByLabel`) and web-first auto-waiting assertions (`expect(locator).toBeVisible()`) to prevent race conditions.
+- **UI & API Coverage:** Covers product search/filtering flows, authentication/login validation, and API status/payload validation (including negative edge cases and defect documentation for mismatched error responses).
+- **Optional Cucumber Scenario:** Not completed (omitted from the current submission in favor of native Playwright + TypeScript coverage).
